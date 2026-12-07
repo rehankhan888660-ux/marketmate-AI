@@ -1,0 +1,256 @@
+{
+  "entities": {
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "Small business profile owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the business owner."
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the business."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Industry category of the business."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Short summary of what the business offers."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "City, town, or service region."
+        },
+        "products": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Products or services sold."
+        },
+        "targetAudience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Primary customer groups."
+        },
+        "monthlyBudget": {
+          "type": "number",
+          "description": "Monthly marketing budget in INR."
+        },
+        "preferredPlatforms": {
+          "type": "array",
+          "description": "Preferred social media platforms (up to 8)."
+        },
+        "isDemoData": {
+          "type": "boolean",
+          "description": "Whether this profile is pre-populated demonstration data."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "businessName",
+        "category",
+        "description",
+        "location",
+        "products",
+        "targetAudience",
+        "monthlyBudget",
+        "preferredPlatforms",
+        "isDemoData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GeneratedContent": {
+      "title": "GeneratedContent",
+      "description": "Saved AI-generated marketing content piece.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productDescription": { "type": "string", "maxLength": 600 },
+        "targetAudience": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "language": {
+          "type": "string",
+          "enum": ["English", "Hindi", "Kannada"]
+        },
+        "tone": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "objective": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "caption": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "promotionalContent": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "headlines": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "callToAction": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "promoScript": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "productName",
+        "productDescription",
+        "targetAudience",
+        "platform",
+        "language",
+        "tone",
+        "objective",
+        "caption",
+        "promotionalContent",
+        "headlines",
+        "hashtags",
+        "callToAction",
+        "promoScript",
+        "createdAt"
+      ]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Marketing campaign with AI-generated strategy and tracked performance metrics.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "product": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "targetAudience": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "objective": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "budget": { "type": "number" },
+        "duration": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "status": {
+          "type": "string",
+          "enum": ["Draft", "Active", "Paused", "Completed"]
+        },
+        "strategy": { "type": "string", "maxLength": 3000 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "suggestedContent": { "type": "string", "maxLength": 2500 },
+        "recommendedPlatform": { "type": "string", "maxLength": 120 },
+        "schedule": { "type": "string", "maxLength": 1500 },
+        "budgetAllocation": { "type": "string", "maxLength": 1500 },
+        "successMetrics": { "type": "array" },
+        "reach": { "type": "number" },
+        "engagement": { "type": "number" },
+        "clicks": { "type": "number" },
+        "conversions": { "type": "number" },
+        "spend": { "type": "number" },
+        "isDemoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "product",
+        "targetAudience",
+        "objective",
+        "budget",
+        "duration",
+        "platform",
+        "status",
+        "strategy",
+        "description",
+        "suggestedContent",
+        "recommendedPlatform",
+        "schedule",
+        "budgetAllocation",
+        "successMetrics",
+        "reach",
+        "engagement",
+        "clicks",
+        "conversions",
+        "spend",
+        "isDemoData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedOffer": {
+      "title": "SavedOffer",
+      "description": "Saved AI offer and discount recommendation.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productPrice": { "type": "number" },
+        "productCategory": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "targetAudience": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "objective": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "availableBudget": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "offerType": {
+          "type": "string",
+          "enum": ["Discount", "Bundle", "Seasonal", "Loyalty", "Festival"]
+        },
+        "details": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "rationale": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "estimatedCost": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "productPrice",
+        "productCategory",
+        "targetAudience",
+        "objective",
+        "availableBudget",
+        "title",
+        "offerType",
+        "details",
+        "rationale",
+        "estimatedCost",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/businessProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "Business profile document keyed by owner UID."
+    },
+    "/generatedContents/{contentId}": {
+      "schema": { "$ref": "#/entities/GeneratedContent" },
+      "description": "Saved AI-generated content documents owned by users."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Marketing campaign plans and performance metrics owned by users."
+    },
+    "/savedOffers/{offerId}": {
+      "schema": { "$ref": "#/entities/SavedOffer" },
+      "description": "Saved AI offer and discount recommendations owned by users."
+    }
+  }
+}

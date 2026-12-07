@@ -1,0 +1,6 @@
+{
+  "name": "MARKETMATE AI",
+  "description": "Smart Marketing Assistant for Small Businesses — AI content studio, campaign planner, customer insights, offers, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

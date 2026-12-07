@@ -1,0 +1,280 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidNonNegativeNumber(val, maxVal) {
+      return (val is int || val is float) && val >= 0 && val <= maxVal;
+    }
+
+    function isValidStringList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || val[0] is string);
+    }
+
+    function isValidBusinessProfile(data) {
+      return data.keys().hasAll([
+          'ownerId', 'businessName', 'category', 'description', 'location',
+          'products', 'targetAudience', 'monthlyBudget', 'preferredPlatforms',
+          'isDemoData', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'businessName', 'category', 'description', 'location',
+          'products', 'targetAudience', 'monthlyBudget', 'preferredPlatforms',
+          'isDemoData', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidString(data.businessName, 1, 120)
+        && isValidString(data.category, 1, 80)
+        && isValidString(data.description, 0, 1000)
+        && isValidString(data.location, 1, 120)
+        && isValidString(data.products, 1, 500)
+        && isValidString(data.targetAudience, 1, 300)
+        && isValidNonNegativeNumber(data.monthlyBudget, 100000000)
+        && isValidStringList(data.preferredPlatforms, 8)
+        && data.isDemoData is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGeneratedContent(data) {
+      return data.keys().hasAll([
+          'ownerId', 'productName', 'productDescription', 'targetAudience',
+          'platform', 'language', 'tone', 'objective', 'caption',
+          'promotionalContent', 'headlines', 'hashtags', 'callToAction',
+          'promoScript', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'productName', 'productDescription', 'targetAudience',
+          'platform', 'language', 'tone', 'objective', 'caption',
+          'promotionalContent', 'headlines', 'hashtags', 'callToAction',
+          'promoScript', 'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidString(data.productName, 1, 120)
+        && isValidString(data.productDescription, 0, 600)
+        && isValidString(data.targetAudience, 1, 200)
+        && isValidString(data.platform, 1, 50)
+        && data.language in ['English', 'Hindi', 'Kannada']
+        && isValidString(data.tone, 1, 50)
+        && isValidString(data.objective, 1, 80)
+        && isValidString(data.caption, 1, 2000)
+        && isValidString(data.promotionalContent, 1, 2500)
+        && isValidStringList(data.headlines, 10)
+        && isValidStringList(data.hashtags, 25)
+        && isValidString(data.callToAction, 1, 300)
+        && isValidString(data.promoScript, 1, 2500)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCampaign(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'product', 'targetAudience', 'objective',
+          'budget', 'duration', 'platform', 'status', 'strategy',
+          'description', 'suggestedContent', 'recommendedPlatform',
+          'schedule', 'budgetAllocation', 'successMetrics',
+          'reach', 'engagement', 'clicks', 'conversions', 'spend',
+          'isDemoData', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'product', 'targetAudience', 'objective',
+          'budget', 'duration', 'platform', 'status', 'strategy',
+          'description', 'suggestedContent', 'recommendedPlatform',
+          'schedule', 'budgetAllocation', 'successMetrics',
+          'reach', 'engagement', 'clicks', 'conversions', 'spend',
+          'isDemoData', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidString(data.name, 1, 140)
+        && isValidString(data.product, 1, 140)
+        && isValidString(data.targetAudience, 1, 240)
+        && isValidString(data.objective, 1, 100)
+        && isValidNonNegativeNumber(data.budget, 100000000)
+        && isValidString(data.duration, 1, 80)
+        && isValidString(data.platform, 1, 60)
+        && data.status in ['Draft', 'Active', 'Paused', 'Completed']
+        && isValidString(data.strategy, 0, 3000)
+        && isValidString(data.description, 0, 2000)
+        && isValidString(data.suggestedContent, 0, 2500)
+        && isValidString(data.recommendedPlatform, 0, 120)
+        && isValidString(data.schedule, 0, 1500)
+        && isValidString(data.budgetAllocation, 0, 1500)
+        && isValidStringList(data.successMetrics, 12)
+        && isValidNonNegativeNumber(data.reach, 1000000000)
+        && isValidNonNegativeNumber(data.engagement, 1000000000)
+        && isValidNonNegativeNumber(data.clicks, 1000000000)
+        && isValidNonNegativeNumber(data.conversions, 1000000000)
+        && isValidNonNegativeNumber(data.spend, 100000000)
+        && data.isDemoData is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedOffer(data) {
+      return data.keys().hasAll([
+          'ownerId', 'productPrice', 'productCategory', 'targetAudience',
+          'objective', 'availableBudget', 'title', 'offerType',
+          'details', 'rationale', 'estimatedCost', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'productPrice', 'productCategory', 'targetAudience',
+          'objective', 'availableBudget', 'title', 'offerType',
+          'details', 'rationale', 'estimatedCost', 'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidNonNegativeNumber(data.productPrice, 100000000)
+        && isValidString(data.productCategory, 1, 100)
+        && isValidString(data.targetAudience, 1, 200)
+        && isValidString(data.objective, 1, 120)
+        && isValidNonNegativeNumber(data.availableBudget, 100000000)
+        && isValidString(data.title, 1, 160)
+        && data.offerType in ['Discount', 'Bundle', 'Seasonal', 'Loyalty', 'Festival']
+        && isValidString(data.details, 1, 1500)
+        && isValidString(data.rationale, 1, 1500)
+        && isValidNonNegativeNumber(data.estimatedCost, 100000000)
+        && data.createdAt is timestamp;
+    }
+
+    match /businessProfiles/{userId} {
+      allow get: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidBusinessProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidBusinessProfile(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'businessName', 'category', 'description', 'location',
+          'products', 'targetAudience', 'monthlyBudget', 'preferredPlatforms',
+          'isDemoData', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /generatedContents/{contentId} {
+      allow get: if isVerifiedUser()
+        && isValidId(contentId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isVerifiedUser()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(contentId)
+        && isValidGeneratedContent(incoming())
+        && incoming().createdAt == request.time;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(contentId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /campaigns/{campaignId} {
+      allow get: if isVerifiedUser()
+        && isValidId(campaignId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isVerifiedUser()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(campaignId)
+        && isValidCampaign(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(campaignId)
+        && isValidCampaign(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status != 'Completed'
+        && (
+          // Action: Edit Campaign Details & Plan
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'product', 'targetAudience', 'objective', 'budget',
+            'duration', 'platform', 'status', 'strategy', 'description',
+            'suggestedContent', 'recommendedPlatform', 'schedule',
+            'budgetAllocation', 'successMetrics', 'isDemoData', 'updatedAt'
+          ])
+          ||
+          // Action: Update Campaign Performance Metrics
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'reach', 'engagement', 'clicks', 'conversions', 'spend',
+            'status', 'isDemoData', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(campaignId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /savedOffers/{offerId} {
+      allow get: if isVerifiedUser()
+        && isValidId(offerId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isVerifiedUser()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(offerId)
+        && isValidSavedOffer(incoming())
+        && incoming().createdAt == request.time;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(offerId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}
